@@ -253,7 +253,7 @@ class TypstRenderer(RendererBase):
 
     def __enter__(self) -> Self:
         # First of all, add some helpers for rendering at the beginning.
-        with open(PROLOGUE) as fin:
+        with open(PROLOGUE, encoding='utf-8') as fin:
             template = fin.read()
             text = template.replace('{{ date }}', self.timestamp.isoformat())
             text = text.replace('{{ preamble }}', self.config.preamble)
@@ -638,7 +638,7 @@ class TypstFigureCanvas(FigureCanvasBase):
             writer = getwriter('utf-8')(filename)
             self._print_typ(writer, config, **kwargs)
         else:
-            with open(filename, 'w') as fout:
+            with open(filename, 'w', encoding='utf-8') as fout:
                 self._print_typ(fout, config, pathlib.Path(filename), **kwargs)
 
     def _print_typ(self, buf: IO[str], config: Config,
